@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brightnest Consultancy - Empowering Africa's Sustainability</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green: #27ae60;
+            --light-green: #d5f5e3;
+            --primary-blue: #3498db;
+            --dark-blue: #2980b9;
+            --light-blue: #d6eaf8;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--primary-green);
+        }
+        
+        .logo span {
+            color: var(--primary-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+        
+        .btn-blue {
+            background: var(--primary-blue);
+        }
+        
+        .btn-blue:hover {
+            background: var(--dark-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(46, 204, 113, 0.9), rgba(52, 152, 219, 0.9)), url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            margin-top: 90px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Focus Areas Section */
+        .focus-areas {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-color);
+        }
+        
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .focus-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .focus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .focus-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .focus-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        /* Solutions Hub */
+        .solutions-hub {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .solutions-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .solutions-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .solutions-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .solutions-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .solutions-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Knowledge Center */
+        .knowledge-center {
+            padding: 80px 0;
+            background-color: var(--light-blue);
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .knowledge-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .knowledge-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .knowledge-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        /* Membership Section */
+        .membership {
+            padding: 80px 0;
+            background-color: var(--light-green);
+            text-align: center;
+        }
+        
+        .membership-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .membership-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .membership-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-green);
+        }
+        
+        .membership-card.featured .btn {
+            background: var(--primary-blue);
+        }
+        
+        .membership-card.featured .btn:hover {
+            background: var(--dark-blue);
+        }
+        
+        .membership-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .membership-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .membership-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .membership-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 20px 0;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .features li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-green);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .solutions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .hero {
+                margin-top: 140px;
+                height: auto;
+                padding: 60px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .membership-card.featured {
+                transform: scale(1);
+            }
+            
+            .membership-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i> Bright<span>nest</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#solutions">Solutions Hub</a></li>
+                <li><a href="#knowledge">Knowledge Center</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Empowering Africa's Sustainable Future</h1>
+            <p>Brightnest provides education, information access, and direct linkage to renewable energy technologies and solutions across Africa.</p>
+            <div class="hero-buttons">
+                <a href="#solutions" class="btn">Explore Solutions</a>
+                <a href="#membership" class="btn btn-blue">Join Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Areas Section -->
+    <section class="focus-areas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Focus Areas</h2>
+                <p>We connect you with sustainable energy solutions across multiple technologies</p>
+            </div>
+            
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Solar Energy</h3>
+                    <p>Solar PV systems, water heating, mini-grids, and off-grid solutions with specialized calculators.</p>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <h3>E-Mobility</h3>
+                    <p>Electric vehicles, charging infrastructure, battery swapping, and recycling solutions.</p>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Wind Energy</h3>
+                    <p>Small wind turbines for households, utility-scale projects, and hybrid solar-wind systems.</p>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Hydropower</h3>
+                    <p>Micro-hydro for rural electrification, small-scale systems integrated with community use.</p>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Geothermal</h3>
+                    <p>Direct-use geothermal heating, power generation, and developer collaborations.</p>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Circular Economy</h3>
+                    <p>Waste-to-energy projects, recycling solutions, and sustainable resource management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Hub -->
+    <section class="solutions-hub" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solutions Hub</h2>
+                <p>Your renewable energy marketplace with Amazon-style browsing and Tinder-style matching</p>
+            </div>
+            
+            <div class="solutions-container">
+                <div class="solutions-content">
+                    <h2>Find Perfect Energy Solutions</h2>
+                    <p>Our platform matches your specific energy needs with the right technologies and verified partners.</p>
+                    <p>Simply input your requirements and let our intelligent system connect you with optimal solutions.</p>
+                    <a href="#" class="btn">Explore Marketplace</a>
+                </div>
+                
+                <div class="solutions-image">
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Renewable Energy Solutions">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Center -->
+    <section class="knowledge-center" id="knowledge">
+        <div class="container">
+            <div class="section-title">
+                <h2>Knowledge Center</h2>
+                <p>Access tools, guides, and resources to make informed energy decisions</p>
+            </div>
+            
+            <div class="knowledge-grid">
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Solar Calculators</h3>
+                    <p>Size your solar system and calculate payback periods with our specialized tools.</p>
+                    <a href="#" class="btn">Access Tools</a>
+                </div>
+                
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Energy Guides</h3>
+                    <p>Comprehensive guides for solar, EVs, wind, and other renewable technologies.</p>
+                    <a href="#" class="btn">Download Guides</a>
+                </div>
+                
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Case Studies</h3>
+                    <p>Real-world examples of successful renewable energy implementations across Africa.</p>
+                    <a href="#" class="btn">View Studies</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="membership" id="membership">
+        <div class="container">
+            <div class="section-title">
+                <h2>Membership Options</h2>
+                <p>Join our community and access exclusive resources and connections</p>
+            </div>
+            
+            <div class="membership-options">
+                <div class="membership-card">
+                    <div class="membership-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>General Member</h3>
+                    <div class="price">KES 100</div>
+                    <ul class="features">
+                        <li>Access to basic calculators</li>
+                        <li>Download beginner guides</li>
+                        <li>Browse solution catalogues</li>
+                        <li>Newsletter updates</li>
+                        <li>Community forum access</li>
+                    </ul>
+                    <a href="#" class="btn">Join Now</a>
+                </div>
+                
+                <div class="membership-card featured">
+                    <div class="membership-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Partner/Dealer</h3>
+                    <div class="price">Commission-based</div>
+                    <ul class="features">
+                        <li>Showcase products & services</li>
+                        <li>Receive verified leads</li>
+                        <li>Premium profile listing</li>
+                        <li>Access to all tools</li>
+                        <li>Direct client connections</li>
+                    </ul>
+                    <a href="#" class="btn">Apply Now</a>
+                </div>
+            </div>
+            
+            <div class="payment-info" style="margin-top: 50px; background: white; padding: 20px; border-radius: 10px; display: inline-block;">
+                <h3>Payment Details</h3>
+                <p><strong>Paybill:</strong> 522522</p>
+                <p><strong>Account Number:</strong> 1273459792</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Brightnest Consultancy</h3>
+                    <p>Empowering Africa's sustainability through renewable energy education, resources, and connections.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#solutions">Solutions Hub</a></li>
+                        <li><a href="#knowledge">Knowledge Center</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@brightnest.com</li>
+                        <li><i class="fas fa-phone"></i> +254 714 741 110</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Brightnest Consultancy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.focus-card, .knowledge-card, .membership-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
